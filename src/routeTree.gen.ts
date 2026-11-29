@@ -10,33 +10,193 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ParentRouteImport } from './routes/parent'
+import { Route as PlayRouteImport } from './routes/play'
+import { Route as SetupRouteImport } from './routes/setup'
+import { Route as MissionAssignmentIdRouteImport } from './routes/mission.$assignmentId'
+import { Route as ParentIndexRouteImport } from './routes/parent.index'
+import { Route as ParentCreateRouteImport } from './routes/parent.create'
+import { Route as ParentLibraryRouteImport } from './routes/parent.library'
+import { Route as ParentReviewRouteImport } from './routes/parent.review'
+import { Route as PlayIndexRouteImport } from './routes/play.index'
+import { Route as PlayJourneyRouteImport } from './routes/play.journey'
+import { Route as PlayMissionsRouteImport } from './routes/play.missions'
+import { Route as PlayProfileRouteImport } from './routes/play.profile'
+import { Route as PlayRewardsRouteImport } from './routes/play.rewards'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ParentRoute = ParentRouteImport.update({
+  id: '/parent',
+  path: '/parent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupRoute = SetupRouteImport.update({
+  id: '/setup',
+  path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MissionAssignmentIdRoute = MissionAssignmentIdRouteImport.update({
+  id: '/mission/$assignmentId',
+  path: '/mission/$assignmentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentIndexRoute = ParentIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ParentRoute,
+} as any)
+const ParentCreateRoute = ParentCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => ParentRoute,
+} as any)
+const ParentLibraryRoute = ParentLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => ParentRoute,
+} as any)
+const ParentReviewRoute = ParentReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => ParentRoute,
+} as any)
+const PlayIndexRoute = PlayIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayJourneyRoute = PlayJourneyRouteImport.update({
+  id: '/journey',
+  path: '/journey',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayMissionsRoute = PlayMissionsRouteImport.update({
+  id: '/missions',
+  path: '/missions',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayProfileRoute = PlayProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayRewardsRoute = PlayRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => PlayRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/parent': typeof ParentRouteWithChildren
+  '/play': typeof PlayRouteWithChildren
+  '/setup': typeof SetupRoute
+  '/mission/$assignmentId': typeof MissionAssignmentIdRoute
+  '/parent/create': typeof ParentCreateRoute
+  '/parent/library': typeof ParentLibraryRoute
+  '/parent/review': typeof ParentReviewRoute
+  '/play/journey': typeof PlayJourneyRoute
+  '/play/missions': typeof PlayMissionsRoute
+  '/play/profile': typeof PlayProfileRoute
+  '/play/rewards': typeof PlayRewardsRoute
+  '/parent/': typeof ParentIndexRoute
+  '/play/': typeof PlayIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/setup': typeof SetupRoute
+  '/mission/$assignmentId': typeof MissionAssignmentIdRoute
+  '/parent/create': typeof ParentCreateRoute
+  '/parent/library': typeof ParentLibraryRoute
+  '/parent/review': typeof ParentReviewRoute
+  '/play/journey': typeof PlayJourneyRoute
+  '/play/missions': typeof PlayMissionsRoute
+  '/play/profile': typeof PlayProfileRoute
+  '/play/rewards': typeof PlayRewardsRoute
+  '/parent': typeof ParentIndexRoute
+  '/play': typeof PlayIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/parent': typeof ParentRouteWithChildren
+  '/play': typeof PlayRouteWithChildren
+  '/setup': typeof SetupRoute
+  '/mission/$assignmentId': typeof MissionAssignmentIdRoute
+  '/parent/create': typeof ParentCreateRoute
+  '/parent/library': typeof ParentLibraryRoute
+  '/parent/review': typeof ParentReviewRoute
+  '/play/journey': typeof PlayJourneyRoute
+  '/play/missions': typeof PlayMissionsRoute
+  '/play/profile': typeof PlayProfileRoute
+  '/play/rewards': typeof PlayRewardsRoute
+  '/parent/': typeof ParentIndexRoute
+  '/play/': typeof PlayIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/parent'
+    | '/play'
+    | '/setup'
+    | '/mission/$assignmentId'
+    | '/parent/create'
+    | '/parent/library'
+    | '/parent/review'
+    | '/play/journey'
+    | '/play/missions'
+    | '/play/profile'
+    | '/play/rewards'
+    | '/parent/'
+    | '/play/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/setup'
+    | '/mission/$assignmentId'
+    | '/parent/create'
+    | '/parent/library'
+    | '/parent/review'
+    | '/play/journey'
+    | '/play/missions'
+    | '/play/profile'
+    | '/play/rewards'
+    | '/parent'
+    | '/play'
+  id:
+    | '__root__'
+    | '/'
+    | '/parent'
+    | '/play'
+    | '/setup'
+    | '/mission/$assignmentId'
+    | '/parent/create'
+    | '/parent/library'
+    | '/parent/review'
+    | '/play/journey'
+    | '/play/missions'
+    | '/play/profile'
+    | '/play/rewards'
+    | '/parent/'
+    | '/play/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ParentRoute: typeof ParentRouteWithChildren
+  PlayRoute: typeof PlayRouteWithChildren
+  SetupRoute: typeof SetupRoute
+  MissionAssignmentIdRoute: typeof MissionAssignmentIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +208,141 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parent': {
+      id: '/parent'
+      path: '/parent'
+      fullPath: '/parent'
+      preLoaderRoute: typeof ParentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup': {
+      id: '/setup'
+      path: '/setup'
+      fullPath: '/setup'
+      preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mission/$assignmentId': {
+      id: '/mission/$assignmentId'
+      path: '/mission/$assignmentId'
+      fullPath: '/mission/$assignmentId'
+      preLoaderRoute: typeof MissionAssignmentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent/': {
+      id: '/parent/'
+      path: '/'
+      fullPath: '/parent/'
+      preLoaderRoute: typeof ParentIndexRouteImport
+      parentRoute: typeof ParentRoute
+    }
+    '/parent/create': {
+      id: '/parent/create'
+      path: '/create'
+      fullPath: '/parent/create'
+      preLoaderRoute: typeof ParentCreateRouteImport
+      parentRoute: typeof ParentRoute
+    }
+    '/parent/library': {
+      id: '/parent/library'
+      path: '/library'
+      fullPath: '/parent/library'
+      preLoaderRoute: typeof ParentLibraryRouteImport
+      parentRoute: typeof ParentRoute
+    }
+    '/parent/review': {
+      id: '/parent/review'
+      path: '/review'
+      fullPath: '/parent/review'
+      preLoaderRoute: typeof ParentReviewRouteImport
+      parentRoute: typeof ParentRoute
+    }
+    '/play/': {
+      id: '/play/'
+      path: '/'
+      fullPath: '/play/'
+      preLoaderRoute: typeof PlayIndexRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/journey': {
+      id: '/play/journey'
+      path: '/journey'
+      fullPath: '/play/journey'
+      preLoaderRoute: typeof PlayJourneyRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/missions': {
+      id: '/play/missions'
+      path: '/missions'
+      fullPath: '/play/missions'
+      preLoaderRoute: typeof PlayMissionsRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/profile': {
+      id: '/play/profile'
+      path: '/profile'
+      fullPath: '/play/profile'
+      preLoaderRoute: typeof PlayProfileRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/rewards': {
+      id: '/play/rewards'
+      path: '/rewards'
+      fullPath: '/play/rewards'
+      preLoaderRoute: typeof PlayRewardsRouteImport
+      parentRoute: typeof PlayRoute
+    }
   }
 }
 
+interface ParentRouteChildren {
+  ParentCreateRoute: typeof ParentCreateRoute
+  ParentLibraryRoute: typeof ParentLibraryRoute
+  ParentReviewRoute: typeof ParentReviewRoute
+  ParentIndexRoute: typeof ParentIndexRoute
+}
+
+const ParentRouteChildren: ParentRouteChildren = {
+  ParentCreateRoute: ParentCreateRoute,
+  ParentLibraryRoute: ParentLibraryRoute,
+  ParentReviewRoute: ParentReviewRoute,
+  ParentIndexRoute: ParentIndexRoute,
+}
+
+const ParentRouteWithChildren =
+  ParentRoute._addFileChildren(ParentRouteChildren)
+
+interface PlayRouteChildren {
+  PlayJourneyRoute: typeof PlayJourneyRoute
+  PlayMissionsRoute: typeof PlayMissionsRoute
+  PlayProfileRoute: typeof PlayProfileRoute
+  PlayRewardsRoute: typeof PlayRewardsRoute
+  PlayIndexRoute: typeof PlayIndexRoute
+}
+
+const PlayRouteChildren: PlayRouteChildren = {
+  PlayJourneyRoute: PlayJourneyRoute,
+  PlayMissionsRoute: PlayMissionsRoute,
+  PlayProfileRoute: PlayProfileRoute,
+  PlayRewardsRoute: PlayRewardsRoute,
+  PlayIndexRoute: PlayIndexRoute,
+}
+
+const PlayRouteWithChildren = PlayRoute._addFileChildren(PlayRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ParentRoute: ParentRouteWithChildren,
+  PlayRoute: PlayRouteWithChildren,
+  SetupRoute: SetupRoute,
+  MissionAssignmentIdRoute: MissionAssignmentIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

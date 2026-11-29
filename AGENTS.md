@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All UI text goes through `useI18n()` (src/lib/i18n.tsx); every key exists in en, pt, es, fr. Why: language switching must cover the whole app.
+- Mission/reward names are `Localized` objects; render with `loc()`. Why: sample content is translated, custom content falls back.
+- Game state is in-memory React context (src/lib/game-store.tsx); only the language persists (localStorage). Why: prototype, ready to swap for Lovable Cloud tables.
+- Game rules (levels, XP approval, milestones) live in src/lib/game-logic.ts with tests in src/test/game-logic.test.ts. Why: keep rules pure and testable.
+- Mission suggestions are a labeled frontend demo (src/lib/mission-suggest.ts); replace with an AI Gateway server function later. Why: no AI connected yet.
+- Single dark theme; colors only via tokens in src/styles.css (primary purple, accent orange, gold XP, success mint).
